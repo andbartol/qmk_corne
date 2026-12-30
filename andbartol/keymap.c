@@ -35,8 +35,11 @@ enum {
 #define KC_MOUS MO(_MOUS)
 #define KC_ALTT LALT(KC_TAB)
 #define KC_ALF3 LALT(KC_F3)
+#ifdef VIM_MODE_ENABLE
+#define KC_VESC TD(TD_VESC) // vim mode
+#else
 #define KC_VESC KC_ESC
-// #define KC_VESC TD(TD_VESC) // vim mode
+#endif
 
 #ifdef WINDOWS_CONF
 #define KC_CLSE LALT(KC_F4)

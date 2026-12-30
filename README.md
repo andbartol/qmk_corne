@@ -9,7 +9,7 @@ Personal QMK keymap for the [Corne (crkbd/rev1)](https://github.com/foostan/crkb
 | **8 layers** | BASE, NUMS (numbers/symbols), SYMB (symbols), FKEY (function keys), MVWN (window navigation), MOUS (mouse), VIML (vim motions), VIMN (vim number row) |
 | **Auto-close** | Typing an opening bracket (`{[(`) followed by a closing bracket within `AUTOCLOSE_TERM` ms inserts the closing character and moves cursor between them |
 | **Power accent** | On non-Windows only: hold a vowel (`a e i o u`), then press <kbd>Space</kbd> to insert a grave-accented letter (e.g., `è`); press <kbd>Space</kbd> again to cycle to acute-accented (e.g., `é`). Disabled on Windows, where the Quick Accent utility from [PowerToys](https://github.com/microsoft/PowerToys) can be used instead. |
-| **Vim layer** | **Experimental** — Vim-style navigation via a dedicated layer. May not work correctly in all applications. Disabled by default (see `keymap.c`). |
+| **Vim layer** | **Experimental** — Vim-style navigation via a dedicated layer. May not work correctly in all applications. Controlled by `VIM_MODE_ENABLE` in `config.h` (enabled). |
 | **Password macro** | `KC_PASS` sends a predefined password string (set in `passwd.c`) |
 | **Ctrl+' / Ctrl+Esc** | Maps to <kbd>PgUp</kbd> / <kbd>PgDn</kbd> |
 | **Ctrl+Alt+Backspace** | Maps to <kbd>Delete</kbd> |
@@ -36,19 +36,23 @@ Mouse control: mouse movement on right hand with vim-style movements, scroll whe
 
 ### VIML (Vim Layer) — Experimental
 
-Disabled by default. To enable, uncomment `#define KC_VESC TD(TD_VESC)` in `keymap.c:39`.
+Controlled by `#define VIM_MODE_ENABLE` in `config.h` (enabled). When enabled, double-tap Esc to enter vim normal mode.
 
 Vim-like motions:
 - **`w`/`b`**: Jump words (Ctrl+Right / Ctrl+Left)
 - **`d`**: Delete prefix (combine with `w`, `b`, `h`, `l`, arrows, home/end)
-- **`x`**: Delete character under cursor (Del)
-- **`c`**: Change (delete then insert)
+- **`D`** (Shift+D): Delete to end of line
+- **`x`**: Delete character(s) under cursor (Del), respects count
+- **`c`**: Change (delete by motion, then enter insert mode)
+- **`C`** (Shift+C): Change to end of line
 - **`i`** / **`I`** (Shift+I): Enter insert mode at cursor / beginning of line
 - **`a`** / **`A`** (Shift+A): Enter insert mode after cursor / end of line
 - **`h j k l`** / **arrows**: Move cursor (respects delete prefix and count)
 - **`Home`** / **`End`**: Go to beginning/end of line (or delete to it with `d`)
 - **`u`**: Undo (Ctrl+Z)
-- **`Esc`** / **Ctrl+Esc**: Exit vim layer / Redo (Ctrl+Shift+Z)
+- **`Esc`** / **`jk`** (insert mode): Return to normal mode
+- **`Esc`** (normal mode): Exit vim mode
+- **`Ctrl+Esc`**: Redo (Ctrl+Shift+Z)
 - **`0-9`**: Count prefix for motions
 - **`VIMN`** thumb key: Temporary number overlay on top row
 

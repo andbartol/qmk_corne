@@ -41,6 +41,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define AUTOCLOSE_TERM 200
 #define POWERACCENT_TERM 200
 
+// Enable the vim emulation layer (double-tap Esc to enter vim mode)
+#define VIM_MODE_ENABLE
+#define VIM_JK_TIMEOUT 200
+
 #ifdef MASTER_LEFT
 #define TAP_CODE_DELAY 50
 #endif
