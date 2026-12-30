@@ -81,13 +81,23 @@ The firmware adapts to the OS based on which half of the keyboard is connected t
 ### Key Settings (`config.h`)
 - `MASTER_LEFT`: Left half is the master
 - `WINDOWS_CONF`: Defines OS-specific shortcuts for Windows (close window, lock screen, password, etc.).
-- `DOUBLE_REPORT`: Sends each modifier key event twice, fixing modifier key reliability when using RDP. Requires the patch from [PR #19449](https://github.com/qmk/qmk_firmware/pull/19449).
+- `DOUBLE_REPORT`: Sends each modifier key event twice, fixing modifier key reliability when using RDP. Requires the local patch in [double-report.patch](double-report.patch) (adapted from [PR #19449](https://github.com/qmk/qmk_firmware/pull/19449)).
 - `AUTOCLOSE_TERM`: 200ms window for auto-close
 - `POWERACCENT_TERM`: 200ms hold time to trigger accent
 - `TAP_CODE_DELAY`: 50ms tap delay on Windows
 
 ### Password (`passwd.c`)
 Edit `passwd.c` to set a different password string. Separate definitions for Windows and non-Windows builds.
+
+## QMK Version and Local Patch
+
+This keymap is used with QMK firmware at commit [`38815db760f24268561f7fd138f1094d546b4f13`](https://github.com/qmk/qmk_firmware/commit/38815db760f24268561f7fd138f1094d546b4f13) (`0.31.9-1-g38815db760`, 2026-01-25, "Fixup tominabox1 le chiffre default keymap (#25966)").
+
+The local QMK tree also has [double-report.patch](double-report.patch) applied. It adds the `DOUBLE_REPORT` logic to `quantum/action_util.c` (and a `ConfigSuccess` unused-attribute fix in `tmk_core/protocol/lufa/lufa.c`). Apply it from the root of the QMK firmware checkout:
+
+```sh
+git apply /path/to/double-report.patch
+```
 
 ## Building
 

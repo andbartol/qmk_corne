@@ -1,0 +1,43 @@
+diff --git a/quantum/action_util.c b/quantum/action_util.c
+index 00cec24e3f..1acaada5ac 100644
+--- a/quantum/action_util.c
++++ b/quantum/action_util.c
+@@ -301,17 +301,20 @@ static uint8_t get_mods_for_report(void) {
+ void send_6kro_report(void) {
+     keyboard_report->mods = get_mods_for_report();
+ 
+-#ifdef PROTOCOL_VUSB
+-    host_keyboard_send(keyboard_report);
+-#else
+     static report_keyboard_t last_report;
+ 
++#ifndef PROTOCOL_VUSB
+     /* Only send the report if there are changes to propagate to the host. */
+-    if (memcmp(keyboard_report, &last_report, sizeof(report_keyboard_t)) != 0) {
++    if (memcmp(&last_report, keyboard_report, sizeof(report_keyboard_t)) != 0)
++#endif
++    {
+         memcpy(&last_report, keyboard_report, sizeof(report_keyboard_t));
+         host_keyboard_send(keyboard_report);
+-    }
++#ifdef DOUBLE_REPORT
++        memcpy(keyboard_report, &last_report, sizeof(report_keyboard_t));
++        host_keyboard_send(keyboard_report);
+ #endif
++    }
+ }
+ 
+ #ifdef NKRO_ENABLE
+diff --git a/tmk_core/protocol/lufa/lufa.c b/tmk_core/protocol/lufa/lufa.c
+index 3e442ba033..b7cfdd86f6 100644
+--- a/tmk_core/protocol/lufa/lufa.c
++++ b/tmk_core/protocol/lufa/lufa.c
+@@ -324,7 +324,7 @@ void EVENT_USB_Device_StartOfFrame(void) {
+  * it is safe to use single bank for all endpoints.
+  */
+ void EVENT_USB_Device_ConfigurationChanged(void) {
+-    bool ConfigSuccess = true;
++    bool ConfigSuccess __attribute__((unused)) = true;
+ 
+ #ifndef KEYBOARD_SHARED_EP
+     /* Setup keyboard report endpoint */
